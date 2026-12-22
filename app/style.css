@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@font-face{font-family:Inter;src:url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Manrope;src:url("../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2");font-weight:100 900;font-display:swap}
+body{background:#f6f6ef;color:#103e30;font:16px/1.55 Inter,sans-serif}
+main{width:min(1120px,92%);margin:auto}
+header{height:86px}
+.brand,h1,h2,h3,label{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.04em}
+.brand{font-size:24px}
+a,button{cursor:pointer;font-size:14px;font-weight:650}
+a:hover,button:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;background:#0b392d;color:#fffef5;border-radius:25px;padding:40px 5% 72px}
+.tag,span{font:600 12px monospace;letter-spacing:.1em;color:#d9ff86}
+h1{font-size:clamp(38px,5.4vw,70px);line-height:1.04;margin:22px 0}
+em{font:italic 1.12em/.9 Georgia,serif;color:#d9ff86}
+.intro{max-width:455px;color:#d9e7df;font-size:17px}
+.art{width:100%}
+#draft{position:relative;width:90%;margin:-40px auto 52px;padding:28px 32px;border-radius:18px;background:white;box-shadow:0 10px 32px #1d392812;border:1px solid #daded5}
+label,h2{font-size:24px}
+textarea{resize:vertical;display:block;width:100%;margin:16px 0 12px;padding:16px;border-radius:10px;background:#fafbf8;border:1px solid #c4cfc6}
+textarea::placeholder,small,#method p{color:#51665e}
+button{color:#126447}
+:focus-visible{outline:3px solid #19835f;outline-offset:3px}
+#method{width:90%;margin:0 auto 64px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:28px}
+article{border-top:1px solid #bfd0c4;padding-top:14px}
+span{color:#267253}
+h3{font-size:20px;margin:8px 0}
+@media(max-width:740px){
+ header{height:70px}.brand{font-size:20px}.hero,.steps{grid-template-columns:1fr}
+ .hero{padding:30px 6% 45px}.art{max-width:230px;margin:12px auto 0}
+ .intro{font-size:15px}#draft{padding:18px;margin-bottom:32px;width:94%}
+ label{font-size:21px}.tag{font-size:10px}textarea{min-height:170px}
+}
