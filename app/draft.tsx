@@ -20,7 +20,7 @@ export default function Draft(){
  const result=report&&summary(report)
  return <><section id="draft"><label htmlFor="usage">Describe your workload</label>
  <textarea id="usage" maxLength={2000} rows={3} value={text} placeholder="Example: 40,000 support chats a month, 800 input tokens and 150 output tokens each." onChange={e=>save(rows,e.target.value)}/>
- <div className="actions"><button onClick={extract} disabled={!text.trim()}>Extract with AI</button><button onClick={()=>save([sample,{...sample,requests:200000,task:1,batch:100,model:5}],'40,000 support chats and 200,000 nightly classifications.','Example loaded · review the assumptions below.')}>Try an example ↗</button><button onClick={()=>{save([sample],'','Draft cleared');try{localStorage.removeItem(key)}catch{note('Storage unavailable')}}}>Clear draft</button></div>
+ <div className="actions">{process.env.NEXT_PUBLIC_STATIC==='1'?<small>Manual mode · AI and email require the hosted server.</small>:<button onClick={extract} disabled={!text.trim()}>Extract with AI</button>}<button onClick={()=>save([sample,{...sample,requests:200000,task:1,batch:100,model:5}],'40,000 support chats and 200,000 nightly classifications.','Example loaded · review the assumptions below.')}>Try an example ↗</button><button onClick={()=>{save([sample],'','Draft cleared');try{localStorage.removeItem(key)}catch{note('Storage unavailable')}}}>Clear draft</button></div>
  <small>Only Extract sends your description to an AI provider. Omit sensitive information.</small>
  <p role="status">{msg}</p>
  <form onSubmit={e=>{e.preventDefault();if(!lines.safeParse(rows).success){note('Check the input ranges.');return}show(rows);url('');setTimeout(()=>document.getElementById('results')?.scrollIntoView(),50)}}>
@@ -32,11 +32,11 @@ export default function Draft(){
  <small>Starting values are illustrative. Only route calls you have validated on a small model. Frontier quality disables routing.</small>
  <div className="actions"><button className="primary">Calculate savings →</button><button type="button" disabled={rows.length>=8} onClick={()=>save([...rows,sample])}>+ Add workload</button></div></form></section>
  {report&&result&&<><Results data={report}/><section className="follow">
- <button onClick={()=>url(location.origin+'/report/'+encode(report))}>Create public report link ↗</button>
+ <button onClick={()=>url((process.env.NEXT_PUBLIC_STATIC==='1'?location.href.split('#')[0]+'#report=':location.origin+'/report/')+encode(report))}>Create public report link ↗</button>
  <p>Anyone with this link can see usage and savings. Contact details and free text are excluded.</p>
  {link&&<a href={link} style={{overflowWrap:'anywhere'}}>{link}</a>}
- <h2>{result.saved>1000?'Request a Meterline call':result.saved<50?'Tell me when prices drop':'Email my report'}</h2>
+ {process.env.NEXT_PUBLIC_STATIC!=='1'&&<><h2>{result.saved>1000?'Request a Meterline call':result.saved<50?'Tell me when prices drop':'Email my report'}</h2>
  <form onSubmit={async e=>{e.preventDefault();const form=Object.fromEntries(new FormData(e.currentTarget));say('Saving…');try{const res=await fetch('/api/lead',{method:'POST',body:JSON.stringify({...form,data:report})});say(res.ok?'Confirmation email accepted.':res.status===502?'Saved, but email failed. Copy the link above.':'Email unavailable. Copy the report link instead.')}catch{say('Connection failed. Use the report link.')}}}>
  <div className="gridform">{['email','company','role','spend'].map((n,i)=><label key={n}>{['Email','Company (optional)','Role (optional)','Spend band (optional)'][i]}<input name={n} type={i?'text':'email'} maxLength={120} required={!i}/></label>)}</div>
- <button className="primary">Send report and register interest</button><p role="status">{response}</p></form></section></>}</>
+ <button className="primary">Send report and register interest</button><p role="status">{response}</p></form></>}</section></>}</>
 }
