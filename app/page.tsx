@@ -39,7 +39,7 @@ export default function Home(){
     <Draft/>
     <section id="method">
       <h2>How it works</h2>
-      <p>Compare eligible models and routing first, then apply caching or batch to separate traffic. Check the commitment offer independently.</p>
+      <p>Compare eligible models and routing first, then apply caching or batch to separate traffic. Then compare a commitment against the remaining eligible spend.</p>
       <div className="steps">{[
         ['Describe usage','Include your model, monthly requests and typical input and output lengths.'],
         ['Review assumptions','Separate tasks that need immediate answers from jobs that can wait overnight.'],

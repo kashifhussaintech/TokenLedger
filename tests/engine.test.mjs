@@ -12,7 +12,7 @@ test('no double count on replacement, cache and batch',()=>{
  assert.equal(x.changes[2],0)
  assert.ok(Math.abs(x.current-x.changes.reduce((a,b)=>a+b)-x.total)<1e-7)
 })
-test('commit separate',()=>assert.equal(summary([sample]).commit,496*.8))
+test('commit uses eligible plan',()=>assert.ok(Math.abs(summary([sample]).commit-14.82*.8)<1e-8))
 test('multi-line annualization',()=>assert.equal(summary([sample,sample]).annual,calc({}).saved*24))
 test('routing can beat replacement',()=>assert.ok(calc({model:15,easy:90}).routing>0))
 test('invalid LLM volume',()=>assert.throws(()=>lines.parse([{...sample,requests:-1}])))

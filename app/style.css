@@ -40,3 +40,10 @@ button{min-height:44px}button:disabled{opacity:.56;cursor:default}
 article{margin:18px 0}#results,.follow{margin:25px auto;width:94%;padding:4%;border-radius:20px;background:white;overflow-wrap:anywhere}
 #results .tag{color:#18513a}.numbers>div{background:#103e30;border-radius:14px;color:white;padding:18px}.numbers strong{display:block;color:#d9ff86;font-size:24px}
 .bar{display:grid;grid-template-columns:112px 1fr auto;gap:10px;align-items:center;margin:10px 0;font-size:14px}.bar>div{background:#eef4eb}.bar>div>div{height:12px;background:#26815c}summary{cursor:pointer;font-weight:600;margin:12px 0}
+.offer{padding:18px 22px;border-radius:14px;background:#edf5dd;margin:24px 0}
+.offer h3{margin-top:0}
+.option{padding:12px 0;border-bottom:1px solid #d9e2d8}
+#results a{text-decoration:underline;text-underline-offset:3px}
+#results details p{margin:8px 0}
+#results small{display:block;margin:6px 0}
+@media(max-width:450px){.bar{grid-template-columns:100px 1fr auto;font-size:12px}.offer{padding:14px}}

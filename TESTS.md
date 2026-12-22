@@ -24,7 +24,7 @@ Run npm test after building with Node 24. tests/engine.test.mjs checks each case
 - prefix too short
 - cache on large prefix
 - no double count on replacement, cache and batch
-- commit separate
+- commit uses eligible plan
 - multi-line annualization
 - routing can beat replacement
 - invalid LLM volume
@@ -32,3 +32,19 @@ Run npm test after building with Node 24. tests/engine.test.mjs checks each case
 - reject invalid share
 - share round trip
 Local production checks passed on December 22. Fifteen tests passed. Live provider calls and Lighthouse are unverified.
+
+## December 23 regression suite
+
+Run npm run build and npm test. The ten additional tests in tests/day2.test.mjs cover the cases below.
+- Groq 120B receives the published half price for overnight traffic
+- commitment uses the replacement model and preserves the batch portion
+- full cache savings beat batch and commitment on the same traffic
+- never describe a required quality increase as negative savings on the original list
+- retain existing model when two plans tie
+- Mistral pricing covers all three catalog entries but excludes unverified preview batch rates
+- cache reuse must be feasible after splitting traffic
+- the same rules hold for every task, provider and quality floor
+- multiple workloads reconcile including commitment
+- LLM responses outside the allowed ranges are rejected
+
+All 25 tests passed locally. The combination test iterates 18 models, six tasks and three quality floors. Separate browser checks exercised draft persistence, example calculations and shared report rendering at 1280, 390 and 320 pixels on the Next.js production build. The static version also reproduced the example in a new browser context. No real customer data was used.

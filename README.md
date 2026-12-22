@@ -48,3 +48,7 @@ The two page tests read the built HTML, so build first. See TESTS.md. Open the s
 After the tested project is pushed to GitHub, sign into https://dashboard.render.com and choose New, then Blueprint. Connect the repository and select the branch containing render.yaml. Confirm the service uses the free plan before applying. The Blueprint installs locked dependencies with development tools, builds, checks types, runs the page tests and binds Next.js to the assigned port. This phase needs no secrets.
 
 When the service is live, open the assigned URL in a private window and test the example, reload and clear flow. A free service may need about a minute to wake after 15 idle minutes. Check the actual public URL before sharing. See https://render.com/docs/free and https://render.com/docs/deploy-nextjs-app.
+
+## Rebuilding the public calculator
+
+After npm ci and npm run build, run npm run pages to regenerate docs from standalone.tsx. Use Node 24 and run node pricing-doc.mjs to regenerate PRICING_SOURCES.md from the catalog. Only change the checked date after manually comparing each provider rate. The GitHub Pages URL uses the docs folder on main. The public report recalculates its numeric inputs with the latest catalog, so older links can show updated totals.

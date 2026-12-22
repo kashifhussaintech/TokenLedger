@@ -2,7 +2,7 @@
 
 ## What runs today
 
-Next.js renders the page. A small React component saves the description under tokenledger:draft:v1 in browser storage. Clearing the draft removes that key. The browser sends no workload text to a server. Private browsing, clearing site data or disabling storage can prevent recovery. There is no pricing engine in this phase.
+The public Pages calculator saves reviewed numeric workload lines and the description under tl-usage-2 in browser storage. Clear draft removes the key. The static calculator and fragment reports run locally. In a configured Next.js deployment, extraction sends the description only on request and email sends numeric inputs with contact fields.
 
 ## Planned report flow
 
@@ -43,3 +43,11 @@ Use a Render Node web service so future extraction and email endpoints can keep 
 ## Implementation update
 
 GitHub Pages serves docs with a client-side report fragment. The Next.js routes support server features when provisioned. Workload arrays contain only validated numeric fields. The report is an estimate recalculated at view time. For AI, reserve five cents per attempt in Postgres with a conditional upsert, limited to 100 per UTC day, no refund, no retry. At the dated Groq GPT OSS 20B rate, even 131,072 input tokens plus 1,500 output tokens cost under the reservation. Revalidate rates before enabling. Both endpoints cap each IP at ten attempts per UTC-aligned hour and bound request bodies to 12 KB. Missing services fail closed.
+
+## Calculation order
+
+Filter by the task-specific quality floor, then price each viable model. Compare that with keeping the original model and routing the explicitly validated easy fraction. A frontier requirement disables that split. Delay and prefix shares apply equally to both segments because the input contains no overlap data. The two segments have separate reuse counts.
+
+For each segment, compare all synchronous processing, the maximum delayable share, and a smaller batch that preserves ten calls for caching. A cached prefix uses 90% reads and 10% writes or ordinary input. Below ten calls or 4,096 shared tokens the estimate assumes no cache benefit. The model change, routing, caching and batch savings reconcile to the ordinary bill. Prices are rounded only for display.
+
+A separate commitment scenario considers the recommended mix. For synchronous usage it takes the better of the existing cache saving and 20% of list, then subtracts only the incremental benefit. Batch calls keep their 50% discount. This assumes Meterline can contract the synchronous share independently. No actual provider contract is implied.
