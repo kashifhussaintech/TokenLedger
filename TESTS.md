@@ -14,3 +14,21 @@ py -m pip install playwright
 py -m playwright install chromium
 py tests/browser.py
 ```
+
+## Calculator and intake
+
+Run npm test after building with Node 24. tests/engine.test.mjs checks each case below.
+- list price
+- frontier routing disabled
+- batch halves eligible list
+- prefix too short
+- cache on large prefix
+- no double count on replacement, cache and batch
+- commit separate
+- multi-line annualization
+- routing can beat replacement
+- invalid LLM volume
+- LLM invented price disallowed
+- reject invalid share
+- share round trip
+Local production checks passed on December 22. Fifteen tests passed. Live provider calls and Lighthouse are unverified.

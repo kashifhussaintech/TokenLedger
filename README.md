@@ -1,6 +1,25 @@
 # TokenLedger
 
-TokenLedger is a workload planner for engineers and founders who want to understand LLM API costs. This first preview lets you write, edit and clear a local draft. Calculation, AI extraction, public reports and email are pending.
+[Live manual calculator](https://kashifhussaintech.github.io/TokenLedger/) · [Screenshot walkthrough video](media/demo.mp4)
+
+TokenLedger helps founders and engineers compare monthly API spending across several workloads. Review request volume, token counts and task quality, then compare alternative models and share an estimate.
+
+![Workload entry](media/1.png)
+![Editing inputs](media/2.png)
+![Savings report](media/3.png)
+![Public estimate](media/4.png)
+
+## Decisions
+
+1. Keep all pricing in TypeScript so an LLM failure cannot change arithmetic.
+2. Use small numeric report links to avoid storing contact data in public reports. Links are readable and editable, and rates can change.
+3. Separate batch and cache traffic to avoid overstating savings when stacking is uncertain.
+4. Require users to choose their easy share because routing quality depends on their evaluation set.
+5. Publish a static fallback for reliable access. Only the Next.js service has extraction, lead storage, email and dynamic previews.
+
+## Server setup
+
+Use Node 24. Execute db.sql with a private Postgres owner account. Set DATABASE_URL, IP_SECRET, GROQ_API_KEY, RESEND_API_KEY, FROM_EMAIL and APP_URL in server settings. Render supplies RENDER_EXTERNAL_URL. Use a verified sender and a dedicated API key. Only run behind a trusted proxy that sets the final forwarded address. Never commit credentials.
 
 ## Run on Windows
 

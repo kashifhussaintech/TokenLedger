@@ -39,3 +39,7 @@ Serve the page and versioned price catalog through a CDN. Index random report id
 ## Hosting decision
 
 Use a Render Node web service so future extraction and email endpoints can keep credentials on the server. The free instance can sleep after inactivity. Reports and leads will need durable storage outside the service filesystem. The current browser draft is local to each origin and will not transfer from localhost to the deployed domain.
+
+## Implementation update
+
+GitHub Pages serves docs with a client-side report fragment. The Next.js routes support server features when provisioned. Workload arrays contain only validated numeric fields. The report is an estimate recalculated at view time. For AI, reserve five cents per attempt in Postgres with a conditional upsert, limited to 100 per UTC day, no refund, no retry. At the dated Groq GPT OSS 20B rate, even 131,072 input tokens plus 1,500 output tokens cost under the reservation. Revalidate rates before enabling. Both endpoints cap each IP at ten attempts per UTC-aligned hour and bound request bodies to 12 KB. Missing services fail closed.
