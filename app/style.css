@@ -31,3 +31,12 @@ h3{font-size:20px;margin:8px 0}
  .intro{font-size:15px}#draft{padding:18px;margin-bottom:32px;width:94%}
  label{font-size:21px}.tag{font-size:10px}textarea{min-height:170px}
 }
+.gridform,.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:16px 0}
+.gridform label{font:600 14px Inter,sans-serif;letter-spacing:0}
+input,select{display:block;background:#f7faf6;border:1px solid #b6cabf;border-radius:9px;padding:11px;width:100%;font-weight:400;margin-top:6px}
+.actions{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:14px 0}
+button{min-height:44px}button:disabled{opacity:.56;cursor:default}
+.primary{background:#13513c;border-radius:10px;color:white;padding:12px 20px}
+article{margin:18px 0}#results,.follow{margin:25px auto;width:94%;padding:4%;border-radius:20px;background:white;overflow-wrap:anywhere}
+#results .tag{color:#18513a}.numbers>div{background:#103e30;border-radius:14px;color:white;padding:18px}.numbers strong{display:block;color:#d9ff86;font-size:24px}
+.bar{display:grid;grid-template-columns:112px 1fr auto;gap:10px;align-items:center;margin:10px 0;font-size:14px}.bar>div{background:#eef4eb}.bar>div>div{height:12px;background:#26815c}summary{cursor:pointer;font-weight:600;margin:12px 0}

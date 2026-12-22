@@ -31,7 +31,7 @@ export default function Home(){
       <a href="#method">How it works ↓</a>
     </header>
     <div className="hero">
-      <div><p className="tag">METERLINE &nbsp; / &nbsp; WORKLOAD PLANNER</p>
+      <div><p className="tag">METERLINE &nbsp; / &nbsp; COST OPTIMIZER</p>
       <h1>Where does your<br/>LLM spend <em>go?</em></h1>
       <p className="intro">Start with the tasks your models handle, how often they run and how long each response is.</p></div>
       <Layers/>
@@ -39,7 +39,7 @@ export default function Home(){
     <Draft/>
     <section id="method">
       <h2>How it works</h2>
-      <p>This preview saves your draft locally. Pricing, recommendations and sharing are still in development.</p>
+      <p>Compare eligible models and routing first, then apply caching or batch to separate traffic. Check the commitment offer independently.</p>
       <div className="steps">{[
         ['Describe usage','Include your model, monthly requests and typical input and output lengths.'],
         ['Review assumptions','Separate tasks that need immediate answers from jobs that can wait overnight.'],

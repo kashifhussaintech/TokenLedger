@@ -7,6 +7,6 @@ test('built home page labels the workload field', () => {
   assert.match(page, /<textarea[^>]*id="usage"/)
 })
 test('preview explains scope and input limit', () => {
-  assert.match(page, /still in development/)
+  assert.match(page, /Compare eligible models/)
   assert.match(page, /maxlength="2000"/i)
 })
